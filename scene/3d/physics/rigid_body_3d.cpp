@@ -319,6 +319,9 @@ void RigidBody3D::set_freeze_enabled(bool p_freeze) {
 
 	freeze = p_freeze;
 	_apply_body_mode();
+	if(!freeze){
+		PhysicsServer3D::get_singleton()->body_set_state(get_rid(), PhysicsServer3D::BODY_STATE_SLEEPING, false);
+	}
 }
 
 bool RigidBody3D::is_freeze_enabled() const {
